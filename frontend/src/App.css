@@ -17,6 +17,13 @@ button {
   font-family: inherit;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #c5a572;
+  outline-offset: 2px;
+}
+
 /* =========================
    DASHBOARD
 ========================= */
@@ -33,7 +40,7 @@ button {
 .dashboard-header {
   background: #1f3c5b;
   color: white;
-  padding: 24px 50px;
+  padding: 16px 50px;
   border-bottom: 4px solid #c5a572;
 }
 
@@ -47,31 +54,116 @@ button {
 
 .dashboard-header h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
 
 .dashboard-header p {
-  margin: 7px 0 0;
+  margin: 5px 0 0;
   color: #dbe5ee;
   font-size: 15px;
 }
 
-.header-label {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
+.dashboard-header .dashboard-update-time {
+  margin-top: 5px;
+  color: #b9c9d8;
+  font-size: 12px;
 }
 
 .header-tools {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+@media (max-width: 1050px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .header-tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 50px;
+  background: #e8edf2;
+  border-bottom: 1px solid #d8dde3;
+}
+
+.admin-toggle,
+.admin-controls button,
+.admin-login-form button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: #1f3c5b;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-toggle:disabled,
+.admin-controls button:disabled,
+.admin-login-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-controls,
+.admin-login-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-controls span,
+.admin-login-form label {
+  color: #334155;
+  font-size: 14px;
+}
+
+.admin-secondary {
+  background: #64748b !important;
+}
+
+.admin-login-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-login-form input {
+  width: 170px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #b8c2ce;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.admin-message,
+.admin-scrape-errors {
+  flex-basis: 100%;
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  text-align: right;
+}
+
+.admin-scrape-errors {
+  color: #9f1239;
 }
 
 .school-picker {
@@ -107,12 +199,14 @@ button {
 }
 
 .nav-button {
+  flex-shrink: 0;
   border: none;
   background: transparent;
   padding: 17px 22px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
+  white-space: nowrap;
   color: #59636e;
   transition: 0.2s ease;
 }
@@ -124,7 +218,17 @@ button {
 
 .nav-button.active {
   color: #1f3c5b;
-  border-bottom: 3px solid #c5a572;
+  border-bottom: 3px solid #2563eb;
+  background: #f5f7f9;
+}
+
+.nav-button:focus-visible,
+.player-button:focus-visible,
+.schedule-filters button:focus-visible,
+.admin-toggle:focus-visible,
+.sort-button:focus-visible {
+  outline: 3px solid #93b4d6;
+  outline-offset: 2px;
 }
 
 /* =========================
@@ -136,6 +240,12 @@ button {
   margin: 0 auto;
   display: flex;
   min-height: calc(100vh - 160px);
+}
+
+.comparison-section,
+.leaderboard-section {
+  padding-top: 28px;
+  border-top: 1px solid #e1e6eb;
 }
 
 /* =========================
@@ -192,7 +302,7 @@ button {
 .player-button.selected {
   background: #eef3f8;
   border-color: #1f3c5b;
-  box-shadow: inset 4px 0 0 #c5a572;
+  box-shadow: inset 4px 0 0 #2563eb;
 }
 
 .player-number {
@@ -209,8 +319,8 @@ button {
 }
 
 .player-button.selected .player-number {
-  background: #c5a572;
-  color: #1f3c5b;
+  background: #2563eb;
+  color: #fff;
 }
 
 .player-info strong,
@@ -237,6 +347,89 @@ button {
   flex: 1;
   padding: 40px;
   min-width: 0;
+}
+
+.season-snapshot {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fff 0%, #f6f8fa 100%);
+}
+
+.season-snapshot-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.season-snapshot-heading h2 {
+  margin: 0;
+  color: #1f3c5b;
+  font-size: 20px;
+}
+
+.season-snapshot-heading p {
+  margin: 5px 0 0;
+  color: #737d87;
+  font-size: 14px;
+}
+
+.snapshot-season-label {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef3f8;
+  color: #1f3c5b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+
+.snapshot-card {
+  display: flex;
+  min-width: 0;
+  min-height: 92px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e3e8ed;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.snapshot-card span {
+  color: #737d87;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.snapshot-card strong {
+  overflow-wrap: anywhere;
+  color: #1f3c5b;
+  font-size: 22px;
+}
+
+.season-snapshot.compact {
+  padding: 18px;
+}
+
+.season-snapshot.compact .season-snapshot-heading {
+  margin-bottom: 12px;
+}
+
+.season-snapshot.compact .snapshot-card {
+  min-height: 74px;
 }
 
 .player-header {
@@ -292,7 +485,7 @@ button {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 18px;
 }
 
@@ -373,7 +566,7 @@ button {
 
 @media (max-width: 900px) {
   .dashboard-header {
-    padding: 20px 25px;
+    padding: 16px 25px;
   }
 
   .header-content {
@@ -384,6 +577,16 @@ button {
 
   .header-tools {
     flex-wrap: wrap;
+  }
+
+  .admin-bar {
+    justify-content: flex-start;
+    padding: 10px 25px;
+  }
+
+  .admin-message,
+  .admin-scrape-errors {
+    text-align: left;
   }
 
   .dashboard-nav {
@@ -409,20 +612,139 @@ button {
   .main-panel {
     padding: 25px;
   }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-footer {
+    padding: 16px 25px;
+  }
 }
 
 @media (max-width: 600px) {
   .dashboard-header h1 {
-    font-size: 25px;
+    font-size: 24px;
+  }
+
+  :root[data-theme='dark'] body {
+    background: #111827;
+    color: #e5edf7;
+  }
+
+  :root[data-theme='dark'] .dashboard {
+    background: #111827;
+  }
+
+  :root[data-theme='dark'] .dashboard-nav,
+  :root[data-theme='dark'] .sidebar,
+  :root[data-theme='dark'] .season-snapshot,
+  :root[data-theme='dark'] .snapshot-card,
+  :root[data-theme='dark'] .player-button,
+  :root[data-theme='dark'] .stat-card,
+  :root[data-theme='dark'] .leader-card,
+  :root[data-theme='dark'] .schedule-summary,
+  :root[data-theme='dark'] .schedule-game-card,
+  :root[data-theme='dark'] .table-scroll,
+  :root[data-theme='dark'] .dashboard-footer,
+  :root[data-theme='dark'] .stat-visibility-panel {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5edf7;
+  }
+
+  :root[data-theme='dark'] .admin-bar,
+  :root[data-theme='dark'] .snapshot-season-label,
+  :root[data-theme='dark'] .snapshot-card span,
+  :root[data-theme='dark'] .nav-button:hover,
+  :root[data-theme='dark'] .nav-button.active,
+  :root[data-theme='dark'] .player-button:hover,
+  :root[data-theme='dark'] .player-button.selected,
+  :root[data-theme='dark'] .roster-table tbody tr:nth-child(even),
+  :root[data-theme='dark'] .roster-table tbody tr:hover,
+  :root[data-theme='dark'] .selected-standing {
+    background: #263447;
+    color: #e5edf7;
+  }
+
+  :root[data-theme='dark'] .player-stats-table thead,
+  :root[data-theme='dark'] .roster-table thead th,
+  :root[data-theme='dark'] .roster-table th:nth-child(-n + 2),
+  :root[data-theme='dark'] .roster-table td:nth-child(-n + 2) {
+    background: #263447;
+    color: #e5edf7;
+  }
+
+  :root[data-theme='dark'] .page-heading h2,
+  :root[data-theme='dark'] .sidebar h2,
+  :root[data-theme='dark'] .season-snapshot-heading h2,
+  :root[data-theme='dark'] .snapshot-card strong,
+  :root[data-theme='dark'] .stat-card strong,
+  :root[data-theme='dark'] .leader-card h3,
+  :root[data-theme='dark'] .schedule-summary h3,
+  :root[data-theme='dark'] .player-info strong,
+  :root[data-theme='dark'] .dashboard-footer p:first-child {
+    color: #f8fafc;
+  }
+
+  :root[data-theme='dark'] .page-heading p,
+  :root[data-theme='dark'] .sidebar-description,
+  :root[data-theme='dark'] .player-info small,
+  :root[data-theme='dark'] .snapshot-card span,
+  :root[data-theme='dark'] .data-note,
+  :root[data-theme='dark'] .schedule-summary p,
+  :root[data-theme='dark'] .schedule-summary-meta,
+  :root[data-theme='dark'] .dashboard-footer,
+  :root[data-theme='dark'] .schedule-game-date span,
+  :root[data-theme='dark'] .schedule-game-matchup p {
+    color: #bac5d1;
+  }
+
+  :root[data-theme='dark'] .player-name-button,
+  :root[data-theme='dark'] .sort-button,
+  :root[data-theme='dark'] .nav-button {
+    color: #dbe6f2;
+  }
+
+  .admin-login-form,
+  .admin-login-form label {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-login-form,
+  .admin-login-form label,
+  .admin-login-form input {
+    width: 100%;
   }
 
   .dashboard-nav {
     padding: 0 10px;
+    scrollbar-width: thin;
   }
 
   .nav-button {
-    padding: 15px 12px;
+    padding: 15px 14px;
     font-size: 13px;
+  }
+
+  .header-tools {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+
+  .school-header-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .school-picker {
+    min-width: 0;
+  }
+
+  .school-picker select {
+    width: 100%;
   }
 
   .player-list {
@@ -430,7 +752,14 @@ button {
   }
 
   .stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
   }
 
   .main-panel {
@@ -440,13 +769,31 @@ button {
   .player-header {
     padding: 18px;
   }
+
+  .season-snapshot {
+    padding: 18px;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .snapshot-card {
+    padding: 12px;
+  }
+
+  .snapshot-card strong {
+    font-size: 18px;
+  }
 }
+
 /* =========================
    FULL PAGE SECTIONS
 ========================= */
 
 .full-page {
   flex: 1;
+  min-width: 0;
   padding: 40px;
 }
 
@@ -534,6 +881,10 @@ button {
   }
 }
 
+/* =========================
+   PLAYER STATISTICS
+========================= */
+
 .player-stat-grid {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
@@ -575,12 +926,23 @@ button {
   font: inherit;
 }
 
+/* =========================
+   PLAYER TABLE
+========================= */
+
 .table-scroll {
   width: 100%;
   overflow-x: auto;
   border: 1px solid #dce1e6;
   border-radius: 8px;
   background: white;
+  scrollbar-color: #94a3b8 #eef3f8;
+  scrollbar-width: thin;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #6b8fb5;
+  outline-offset: 3px;
 }
 
 .player-stats-table {
@@ -625,6 +987,9 @@ button {
 }
 
 .sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 0;
   border: 0;
   background: none;
@@ -635,8 +1000,8 @@ button {
 }
 
 .sort-button-icon {
-  opacity: .1;
-  margin-left: 8px;
+  flex-shrink: 0;
+  opacity: .35;
   overflow: hidden;
   transition: all 0.1s ease;
 }
@@ -648,6 +1013,82 @@ button {
 .sort-button:hover .sort-button-icon{
   opacity: 1;
 }
+
+.roster-table {
+  min-width: 980px;
+  font-variant-numeric: tabular-nums;
+}
+
+.roster-table th,
+.roster-table td {
+  padding: 16px 18px;
+  border-right: 1px solid #edf0f3;
+}
+
+.roster-table th:last-child,
+.roster-table td:last-child {
+  border-right: 0;
+}
+
+.roster-table thead th {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.roster-table tbody td,
+.roster-table tbody th {
+  font-size: 14px;
+}
+
+.roster-table tbody td:nth-child(n + 3),
+.roster-table thead th:nth-child(n + 3) {
+  text-align: right;
+}
+
+.roster-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.roster-table tbody tr:hover {
+  background: #eef3f8;
+}
+
+.roster-table th:nth-child(1),
+.roster-table td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 64px;
+  background: #fff;
+}
+
+.roster-table th:nth-child(2),
+.roster-table td:nth-child(2) {
+  position: sticky;
+  left: 64px;
+  z-index: 2;
+  min-width: 190px;
+  background: #fff;
+  box-shadow: 3px 0 5px rgba(31, 60, 91, 0.08);
+}
+
+.roster-table thead th:nth-child(1),
+.roster-table thead th:nth-child(2) {
+  z-index: 3;
+  background: #eef3f8;
+}
+
+.roster-table tbody tr:nth-child(even) > *:nth-child(-n + 2) {
+  background: #f8fafc;
+}
+
+.roster-table tbody tr:hover > *:nth-child(-n + 2) {
+  background: #eef3f8;
+}
+
+/* =========================
+   COMPARISON AND LEADERS
+========================= */
 
 .comparison-section,
 .leaderboard-section {
@@ -689,6 +1130,10 @@ button {
   color: #59636e;
 }
 
+/* =========================
+   UNAVAILABLE SCHOOL
+========================= */
+
 .school-unavailable {
   max-width: 760px;
   margin: 20px auto;
@@ -710,6 +1155,10 @@ button {
   line-height: 1.6;
 }
 
+/* =========================
+   RESPONSIVE LEADERBOARD
+========================= */
+
 @media (max-width: 700px) {
   .leaderboard-grid {
     grid-template-columns: 1fr;
@@ -726,5 +1175,433 @@ button {
 
   .full-page {
     padding: 20px;
+  }
+}
+
+/* =========================
+   SCHOOL LOGOS
+========================= */
+
+.school-header-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  object-position: center;
+  flex-shrink: 0;
+}
+
+.team-chart-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  object-position: center;
+  flex-shrink: 0;
+}
+
+.team-chart-label {
+  min-width: 0;
+}
+
+.team-chart-name {
+  overflow-wrap: anywhere;
+}
+
+.team-chart {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.team-chart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 3fr) 48px;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.team-chart-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.team-chart-name.selected {
+  font-weight: 700;
+}
+
+.team-chart-track {
+  height: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8edf4;
+}
+
+.team-chart-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: #94a3b8;
+  transition: width 250ms ease;
+}
+
+.team-chart-bar.selected {
+  background: #2563eb;
+}
+
+.team-chart-value {
+  text-align: right;
+}
+
+.schedule-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 20px 22px;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.schedule-summary h3 {
+  margin: 0;
+  color: #1f3c5b;
+}
+
+.schedule-summary p {
+  margin: 6px 0 0;
+  color: #737d87;
+}
+
+.schedule-summary-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #737d87;
+  font-size: 13px;
+  text-align: right;
+}
+
+.schedule-summary-meta a {
+  color: #1f3c5b;
+  font-weight: 700;
+}
+
+.schedule-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.schedule-filters button {
+  padding: 8px 14px;
+  border: 1px solid #cbd3dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.schedule-filters button.active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.schedule-filters button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.schedule-filters button.active:hover {
+  color: #fff;
+}
+
+.schedule-game-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.schedule-game-card:hover {
+  border-color: #9eabb8;
+  box-shadow: 0 6px 18px rgba(31, 60, 91, 0.08);
+  transform: translateY(-1px);
+}
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 50px;
+  border-top: 1px solid #d8dde3;
+  background: #f8fafc;
+  color: #737d87;
+  font-size: 13px;
+}
+
+.dashboard-footer p {
+  margin: 0;
+}
+
+.dashboard-footer p:first-child {
+  color: #1f3c5b;
+  font-weight: 700;
+}
+
+.icon-action,
+.favorite-player-button,
+.table-actions button {
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 6px;
+  min-height: 38px;
+  background: #fff;
+  color: #1f3c5b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.favorite-school-button {
+  width: 38px;
+  padding: 0;
+  font-size: 19px;
+}
+
+.theme-toggle {
+  padding: 0 12px;
+}
+
+.favorite-player-button {
+  margin-left: auto;
+  width: 42px;
+  border-color: #cbd3dc;
+  font-size: 22px;
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 12px;
+}
+
+.table-actions button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+  padding: 9px 14px;
+}
+
+.table-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.standings-table {
+  min-width: 760px;
+}
+
+.standings-table th:nth-child(n + 3),
+.standings-table td:nth-child(n + 3) {
+  text-align: right;
+}
+
+.standing-school {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.standing-school img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.selected-standing {
+  background: #edf4ff;
+  box-shadow: inset 4px 0 0 #2563eb;
+}
+
+.schedule-filters button.active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 12px;
+}
+
+.schedule-game-card {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.8fr) minmax(0, 2fr) minmax(100px, 0.6fr);
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.schedule-game-date {
+  display: grid;
+  gap: 5px;
+  color: #1f3c5b;
+}
+
+.schedule-game-date span,
+.schedule-game-matchup p {
+  color: #737d87;
+  font-size: 13px;
+}
+
+.sidebar-description,
+.player-info small,
+.season-snapshot-heading p,
+.snapshot-card span,
+.player-header p,
+.stat-card span,
+.performance-card p,
+.page-heading p,
+.roster-info p,
+.data-note,
+.leader-card > span,
+.schedule-summary p,
+.schedule-summary-meta,
+.schedule-game-date span,
+.schedule-game-matchup p,
+.dashboard-footer {
+  color: #5f6b76;
+}
+
+.comparison-section,
+.leaderboard-section {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #dfe5ea;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.schedule-game-matchup {
+  min-width: 0;
+}
+
+.schedule-game-matchup h3 {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  color: #1f2937;
+  font-size: 17px;
+}
+
+.schedule-game-matchup p {
+  margin: 5px 0 0;
+}
+
+.schedule-venue-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef3f8;
+  color: #1f3c5b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.schedule-venue-tag.away {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.schedule-venue-tag.neutral {
+  background: #fbf5e9;
+  color: #795b27;
+}
+
+.schedule-game-result {
+  justify-self: end;
+  color: #475569;
+  font-weight: 700;
+  text-align: right;
+}
+
+.schedule-game-result.completed {
+  color: #1f3c5b;
+}
+
+.schedule-empty-state {
+  padding: 28px;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  background: #fff;
+  color: #59636e;
+}
+
+.schedule-empty-state h3 {
+  margin-top: 0;
+  color: #1f3c5b;
+}
+
+.schedule-empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .schedule-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .schedule-summary-meta {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-chart-row {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    row-gap: 0.5rem;
+  }
+
+  .team-chart-label {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-summary-meta {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .schedule-game-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 16px;
+  }
+
+  .schedule-game-matchup {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .schedule-game-date,
+  .schedule-game-result {
+    align-self: end;
   }
 }
