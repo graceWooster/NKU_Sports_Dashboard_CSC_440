@@ -1,9 +1,19 @@
 
 from pathlib import Path
+from datetime import datetime, timezone as datetime_timezone
 import re
+import json
 
+from django.contrib.auth import authenticate, login, logout
 from django.http import JsonResponse
+from django.middleware.csrf import get_token
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_GET, require_POST
 from openpyxl import load_workbook
+
+from Scraping.scrape_pages import scrape_all_schools
+from Scraping.schedule_scraper import scrape_all_schedules
+from .models import SchoolSchedule
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -52,6 +62,123 @@ TEAM_STAT_FIELDS = {
     "three_point_percentage": ["3PT%", "3PT: PERCENTAGE"],
     "free_throw_percentage": ["FT%", "FT: PERCENTAGE"],
 }
+
+
+@require_GET
+@ensure_csrf_cookie
+def admin_session(request):
+    user = request.user
+    return JsonResponse({
+        "authenticated": bool(user.is_authenticated and user.is_staff),
+        "username": user.get_username() if user.is_authenticated and user.is_staff else "",
+        "csrfToken": get_token(request),
+    })
+
+
+@require_POST
+def admin_login(request):
+    try:
+        credentials = json.loads(request.body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "Invalid login request."}, status=400)
+
+    if not isinstance(credentials, dict):
+        return JsonResponse({"error": "Invalid login request."}, status=400)
+
+    username = credentials.get("username")
+    password = credentials.get("password")
+    if not isinstance(username, str) or not isinstance(password, str):
+        return JsonResponse({"error": "Username and password are required."}, status=400)
+
+    user = authenticate(request, username=username, password=password)
+    if user is None or not user.is_staff:
+        return JsonResponse({"error": "Invalid staff username or password."}, status=401)
+
+    login(request, user)
+    return JsonResponse({
+        "authenticated": True,
+        "username": user.get_username(),
+        "csrfToken": get_token(request),
+    })
+
+
+@require_POST
+def admin_logout(request):
+    if not request.user.is_authenticated or not request.user.is_staff:
+        return JsonResponse({"error": "Staff login required."}, status=403)
+
+    logout(request)
+    return JsonResponse({"authenticated": False, "csrfToken": get_token(request)})
+
+
+@require_POST
+def scrape_all(request):
+    if not request.user.is_authenticated or not request.user.is_staff:
+        return JsonResponse({"error": "Staff login required."}, status=403)
+
+    results = scrape_all_schools()
+    return JsonResponse({
+        "status": "complete" if not results["failed"] else "partial_failure",
+        **results,
+    })
+
+
+@require_GET
+def schedule(request):
+    school = request.GET.get("school", "nku").lower()
+    if school not in SCHOOL_WORKBOOKS:
+        return JsonResponse({"error": f"Unsupported school: {school}"}, status=400)
+
+    snapshot = SchoolSchedule.objects.filter(school_id=school).first()
+    if snapshot is None:
+        return JsonResponse(
+            {"error": f"Schedule data is not available for {school}. Ask an administrator to refresh schedules."},
+            status=404,
+        )
+
+    return JsonResponse({
+        "school": snapshot.school_id,
+        "season": snapshot.season,
+        "source_url": snapshot.source_url,
+        "updated_at": snapshot.updated_at.isoformat(),
+        "games": snapshot.games,
+    })
+
+
+@require_POST
+def scrape_schedules(request):
+    if not request.user.is_authenticated or not request.user.is_staff:
+        return JsonResponse({"error": "Staff login required."}, status=403)
+
+    results = scrape_all_schedules()
+    for school_data in results["updated"]:
+        SchoolSchedule.objects.update_or_create(
+            school_id=school_data["school"],
+            defaults={
+                "season": school_data["season"],
+                "source_url": school_data["source_url"],
+                "games": school_data["games"],
+            },
+        )
+
+    return JsonResponse({
+        "status": "complete" if not results["failed"] else "partial_failure",
+        "updated": [item["school"] for item in results["updated"]],
+        "failed": results["failed"],
+    })
+
+
+@require_GET
+def workbook_status(request):
+    workbook_path, error_response = _workbook_path(request)
+    if error_response:
+        return error_response
+
+    updated_at = datetime.fromtimestamp(
+        workbook_path.stat().st_mtime,
+        tz=datetime_timezone.utc,
+    )
+    return JsonResponse({"last_updated": updated_at.isoformat()})
 
 
 def _workbook_path(request):

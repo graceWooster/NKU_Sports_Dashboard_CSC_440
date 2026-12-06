@@ -73,12 +73,7 @@ def scrape_dynamic_site(url, filename, output_path=None):
                         print(f"No tables found under {tab_name}")
 
             if not all_tables:
-                diagnostic_file = Path(f"{filename}_debug.html")
-                diagnostic_file.write_text(
-                    page.content(),
-                    encoding="utf-8"
-                )
-                print(f"No tables found. Saved: {diagnostic_file}")
+                raise ValueError("No statistics tables found on the page.")
 
         finally:
             browser.close()
@@ -86,8 +81,7 @@ def scrape_dynamic_site(url, filename, output_path=None):
     print(f"Total tables collected: {len(all_tables)}")
 
     if not all_tables:
-        print("Scraping unsuccessful. No Excel file created.")
-        return None
+        raise ValueError("Scraping unsuccessful. No Excel file created.")
 
     date_time = datetime.today().strftime("%Y%m%d-%H%M%S")
 
@@ -150,4 +144,3 @@ def scrape_dynamic_site(url, filename, output_path=None):
     print(f"Success! Statistics saved to {output_path}")
 
     return output_path
-

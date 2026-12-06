@@ -58,3 +58,4 @@ soup = BeautifulSoup(response.content, "html.parser")
 
 ### Playwright Library
 [WIP]
+For each group member, create a separate Django staff account: open http://localhost:8001/admin/, sign in as dashboard-admin, then add a user under Users and enable Staff status. They can then use their own credentials with Admin login on the dashboard.
