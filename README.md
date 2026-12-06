@@ -66,3 +66,9 @@ schools:
 .venv/bin/python -m Scraping.scrape_pages nku
 .venv/bin/python -m Scraping.scrape_pages all
 ```
+## Creating an Admin Account
+To test the manual scraping functionality, each group member needs to create a separate Django staff account: 
+1. open http://localhost:8001/admin/
+2. sign in as dashboard-admin
+3. add a user under Users and enable Staff status
+4. use their own credentials with Admin login on the dashboard
