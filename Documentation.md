@@ -39,13 +39,21 @@ Logic flow - static pages:
 - save the extracted elements into dataframe
 - export the data as a excel file(.xlsx)
 
+Logic flow - dynamic pages:
+[WIP]
+
 ### Requests Library
 [WIP]
 
 ### [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) Library
 - Create a BeautifulSoup object
+- arguments:
+  - markup: raw HTML or XML content
+  - features: the parser you want BeautifulSoup to use
+
+Example line:
 ```jsunicoderegexp
-soup = BeautifulSoup()
+soup = BeautifulSoup(response.content, "html.parser")
 ```
 
 ### Playwright Library
